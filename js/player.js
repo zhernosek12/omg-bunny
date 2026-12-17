@@ -12,17 +12,17 @@ if(best){const k=best.sc*ds(best.y);return[best.x,best.y-(best.z||0)-(best.boss?
 function fire(){const w=WEP[P.weapon];if(w.ammo<=0){SFX.empty();P.cd=.3;cycleW(1);return}
 if(w.melee){P.swing=0;P.hitSet=new Set();P.cd=w.cd;SFX.swing();trail=[];return}
 if(w.bomb){if(w.ammo!==Infinity)w.ammo--;P.cd=w.cd;P.recoil=.4;const[mx,my]=muzzleWorld();const[tx,ty]=aimTarget();
-if(w.bomb==='mine'){mines.push({x:P.x+P.face*22,y:P.y+8,dmg:w.dmg,armed:0});SFX.pick();fx.push({type:'text',x:P.x,y:P.y-70,text:'МИНА',col:'#ff6b6b',life:.9,max:.9,vy:-40,size:18});return}
+if(w.bomb==='mine'){mines.push({x:P.x+P.face*22,y:P.y+8,dmg:w.dmg,armed:0});SFX.pick();efx.push({type:'text',x:P.x,y:P.y-70,text:'МИНА',col:'#ff6b6b',life:.9,max:.9,vy:-40,size:18});return}
 const dx=tx-mx,dy=ty-my,dd=Math.max(80,Math.hypot(dx,dy));const airT=clamp(dd/700,.45,1.1);const vx=dx/airT,vy=dy/airT,vz=900*airT*.5+80;bombs.push({x:mx,y:my-40,z:80,vx,vy,vz,rot:0,vr:rnd(-7,7),fuse:airT+(w.bomb==='grenade'?.3:.15),kind:w.bomb,dmg:w.dmg,img:w.img,t:0});
 SFX.swing();shake=Math.max(shake,w.shake);return}
 if(w.ammo!==Infinity)w.ammo--;P.cd=w.cd;P.recoil=1;const[mx,my]=muzzleWorld();const[tx,ty]=aimTarget();const[sx,sy]=toWorld(shoulderLocal());const base=Math.atan2(ty-sy,tx-sx);
 for(let i=0;i<w.pellets;i++){const a=base+(w.pellets>1?rnd(-w.spread,w.spread):rnd(-w.spread,w.spread)*.6);const sp=w.speed*rnd(.9,1.08);const bl={x:mx,y:my,px:mx,py:my,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1.1,dmg:w.dmg,hit:null};if(w.pierce){bl.pierce=w.pierce;bl.hits=new Set()}if(w.arrow)bl.arrow=1;bullets.push(bl)}
-if(w.flash)fx.push({type:'flash',x:mx,y:my,a:base,life:.07,max:.07,size:w.flash});
+if(w.flash)efx.push({type:'flash',x:mx,y:my,a:base,life:.07,max:.07,size:w.flash});
 if(!w.silent){const[hx,hy]=toWorld(armChain(70,-6));parts.push({type:'shell',x:hx,y:P.y+rnd(-4,6),z:P.y-hy,vx:-P.face*rnd(60,150),vy:rnd(-10,20),vz:rnd(160,260),rot:rnd(0,6),vr:rnd(-20,20),life:1.6,max:1.6,big:w.key==='shotgun'})}
 shake=Math.max(shake,w.shake);(SFX[w.key]||SFX.pistol)()}
 
-function batHits(){const s=ds(P.y),w=WEP[P.weapon],R=(w.reach||135),A=(w.arc||58);for(const b of bunnies){if(b.dead||P.hitSet.has(b.id))continue;const dx=(b.x-P.x)*P.face,dy=b.y-P.y;if(dx>-25&&dx<R*s&&Math.abs(dy)<A*s){P.hitSet.add(b.id);hurtBunny(b,w.dmg,P.face*rnd(650,800),dy*4);SFX.whack();shake=Math.max(shake,6);freeze=Math.max(freeze,.035);fx.push({type:'bang',x:b.x,y:b.y-b.z-70*b.sc*ds(b.y),life:.25,max:.25})}}
-if(boss&&!boss.dead&&!P.hitSet.has('boss')){const dx=(boss.x-P.x)*P.face,dy=boss.y-P.y;if(dx>-30&&dx<(R+40)*s&&Math.abs(dy)<70){P.hitSet.add('boss');hurtBoss(w.dmg+1,P.face*500,dy*2);SFX.whack();shake=Math.max(shake,7);fx.push({type:'bang',x:boss.x-P.face*20,y:boss.y-100,life:.25,max:.25})}}}
+function batHits(){const s=ds(P.y),w=WEP[P.weapon],R=(w.reach||135),A=(w.arc||58);for(const b of bunnies){if(b.dead||P.hitSet.has(b.id))continue;const dx=(b.x-P.x)*P.face,dy=b.y-P.y;if(dx>-25&&dx<R*s&&Math.abs(dy)<A*s){P.hitSet.add(b.id);hurtBunny(b,w.dmg,P.face*rnd(650,800),dy*4);SFX.whack();shake=Math.max(shake,6);freeze=Math.max(freeze,.035);efx.push({type:'bang',x:b.x,y:b.y-b.z-70*b.sc*ds(b.y),life:.25,max:.25})}}
+if(boss&&!boss.dead&&!P.hitSet.has('boss')){const dx=(boss.x-P.x)*P.face,dy=boss.y-P.y;if(dx>-30&&dx<(R+40)*s&&Math.abs(dy)<70){P.hitSet.add('boss');hurtBoss(w.dmg+1,P.face*500,dy*2);SFX.whack();shake=Math.max(shake,7);efx.push({type:'bang',x:boss.x-P.face*20,y:boss.y-100,life:.25,max:.25})}}}
 
 function updPlayer(dt){let ix=0,iy=0;if(keys.KeyA||keys.ArrowLeft)ix--;if(keys.KeyD||keys.ArrowRight)ix++;if(keys.KeyW||keys.ArrowUp)iy--;if(keys.KeyS||keys.ArrowDown)iy++;if(joy.id!==null){ix=joy.dx;iy=joy.dy}
 const l=Math.hypot(ix,iy);if(l>1){ix/=l;iy/=l}const SP=260;P.vx=lerp(P.vx,ix*SP,Math.min(1,dt*14));P.vy=lerp(P.vy,iy*SP*.72,Math.min(1,dt*14));P.x=clamp(P.x+P.vx*dt,50,W-50);P.y=clamp(P.y+P.vy*dt,GY0,GY1);
@@ -32,7 +32,7 @@ P.cd-=dt;P.recoil=lerp(P.recoil,0,Math.min(1,dt*(P.recoil<0?8:16)));P.blinkT-=dt
 const firing=(M.down&&!touchMode)||keys.Space||atk.id!==null;if(state==='play'&&firing&&P.cd<=0&&P.swing<0)fire();
 if(P.swing>=0){const mw=WEP[P.weapon];P.swing+=dt/.26;const[bx,by]=toWorld(armChain(78+Math.cos(mw.rot||0)*150*mw.ws,Math.sin(mw.rot||0)*150*mw.ws));trail.push({x:bx,y:by,t:0});if(P.swing>.25&&P.swing<.8)batHits();if(P.swing>1.15){P.swing=-1}}
 for(const t of trail)t.t+=dt;trail=trail.filter(t=>t.t<.14);
-for(const pk of pickups){pk.t+=dt;pk.life-=dt;if(Math.hypot(pk.x-P.x,(pk.y-P.y)*1.3)<46){const w=WEP[pk.kind];w.ammo=Math.min(w.max,w.ammo+(pk.kind===2?10:70));pk.life=-1;SFX.pick();fx.push({type:'text',x:pk.x,y:pk.y-50,text:(pk.kind===2?'+10 ':'+70 ')+w.name,col:'#9ff3ff',life:1.1,max:1.1,vy:-55,size:20});if(P.weapon<2)switchW(pk.kind)}}
+for(const pk of pickups){pk.t+=dt;pk.life-=dt;if(Math.hypot(pk.x-P.x,(pk.y-P.y)*1.3)<46){const w=WEP[pk.kind];w.ammo=Math.min(w.max,w.ammo+(pk.kind===2?10:70));pk.life=-1;SFX.pick();efx.push({type:'text',x:pk.x,y:pk.y-50,text:(pk.kind===2?'+10 ':'+70 ')+w.name,col:'#9ff3ff',life:1.1,max:1.1,vy:-55,size:20});if(P.weapon<2)switchW(pk.kind)}}
 pickups=pickups.filter(p=>p.life>0)}
 
 function drawPlayer(){const s=.5*ds(P.y),f=P.face,mv=P.moving,ph=P.walk;const bob=mv?Math.abs(Math.sin(ph))*6:Math.sin(T*2.4)*1.4;

@@ -1,4 +1,4 @@
-function startGame(){for(const w of WEP){if(w.max){w.ammo=w.lvl<=1?w.max*.3|0:0}else if(w.ammo!==Infinity){w.ammo=0}}WEP[2].ammo=14;WEP[3].ammo=90;score=0;wave=0;timePlayed=0;kills=0;lostCnt=0;bunnies=[];bullets=[];parts=[];fx=[];pickups=[];returning=[];boss=null;spawnQ=[];bombs=[];fires=[];mines=[];makeBeds();resetPlayer();state='between';betweenT=1.2;nextWave()}
+function startGame(){for(const w of WEP){if(w.max){w.ammo=w.lvl<=1?w.max*.3|0:0}else if(w.ammo!==Infinity){w.ammo=0}}WEP[2].ammo=14;WEP[3].ammo=90;score=0;wave=0;timePlayed=0;kills=0;lostCnt=0;bunnies=[];bullets=[];parts=[];efx=[];pickups=[];returning=[];boss=null;spawnQ=[];bombs=[];fires=[];mines=[];makeBeds();resetPlayer();state='between';betweenT=1.2;nextWave()}
 
 function nextWave(){wave++;const n=wave;const list=[];const total=5+n*3;for(let i=0;i<total;i++){let t='normal';const r=Math.random();if(n>=2&&r<Math.min(.38,.08+n*.05))t='fast';else if(n>=3&&r>1-Math.min(.28,.05*n))t='big';list.push(t)}
 spawnQ=list;spawnT=1.4;const isBoss=n%5===0;if(isBoss)spawnQ.splice(2,0,'boss');
@@ -8,7 +8,7 @@ banner={t:0,text:'ВОЛНА '+n,sub,boss:isBoss};SFX.wave();if(newW.length)SFX.
 
 function gameOver(){if(state==='over')return;state='over';overT=0;SFX.over();if(score>best){best=score;try{localStorage.setItem('omgbunny_best',best)}catch(e){}}}
 
-function explode(x,y,r,dmg,fiery){shake=Math.max(shake,8);SFX.boom&&SFX.boom();fx.push({type:'ring',x,y,life:.6,max:.6});fx.push({type:'flash',x,y,a:0,life:.18,max:.18,size:2.5});for(let i=0;i<22;i++){const a=Math.random()*7,sp=rnd(80,320);parts.push({type:'debris',x,y,z:0,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp*.4,vz:rnd(160,340),life:rnd(.5,.9),max:.9,size:rnd(2,5),col:fiery?'#ff9a3c':'#5e3619'})}
+function explode(x,y,r,dmg,fiery){shake=Math.max(shake,8);SFX.boom&&SFX.boom();efx.push({type:'ring',x,y,life:.6,max:.6});efx.push({type:'flash',x,y,a:0,life:.18,max:.18,size:2.5});for(let i=0;i<22;i++){const a=Math.random()*7,sp=rnd(80,320);parts.push({type:'debris',x,y,z:0,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp*.4,vz:rnd(160,340),life:rnd(.5,.9),max:.9,size:rnd(2,5),col:fiery?'#ff9a3c':'#5e3619'})}
 for(const b of bunnies){if(b.dead)continue;const d=Math.hypot(b.x-x,(b.y-y)*1.3);if(d<r){const k=1-d/r;hurtBunny(b,dmg*(.5+k*.5),(b.x-x)/d*420*k,(b.y-y)/d*140*k)}}
 if(boss&&!boss.dead){const d=Math.hypot(boss.x-x,boss.y-y);if(d<r*1.2)hurtBoss(dmg,0,0)}
 if(fiery){fires.push({x,y,r:r*.9,t:0,life:4,dmg:fiery})}}
@@ -17,7 +17,7 @@ function updBombs(dt){for(const b of bombs){b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.
 b.fuse-=dt;if(b.fuse<=0){if(b.kind==='molotov')explode(b.x,b.y,110,3,.9);else explode(b.x,b.y,140,b.dmg);b.dead=true}}
 bombs=bombs.filter(b=>!b.dead);
 for(const f of fires){f.t+=dt;if(f.t>f.life){f.dead=true;continue}for(const b of bunnies){if(b.dead)continue;const d=Math.hypot(b.x-f.x,(b.y-f.y)*1.3);if(d<f.r){b.hp-=f.dmg*dt;b.flash=.1;if(b.hp<=0)killBunny(b,0,0)}}
-if(Math.random()<dt*14){const a=Math.random()*7,rr=Math.random()*f.r;fx.push({type:'spark',x:f.x+Math.cos(a)*rr,y:f.y+Math.sin(a)*rr*.5-rnd(0,30),vx:rnd(-10,10),vy:-rnd(60,120),life:.4,max:.4})}}
+if(Math.random()<dt*14){const a=Math.random()*7,rr=Math.random()*f.r;efx.push({type:'spark',x:f.x+Math.cos(a)*rr,y:f.y+Math.sin(a)*rr*.5-rnd(0,30),vx:rnd(-10,10),vy:-rnd(60,120),life:.4,max:.4})}}
 fires=fires.filter(f=>!f.dead);
 for(const m of mines){if(m.armed<2){m.armed+=dt;continue}for(const b of bunnies){if(b.dead)continue;if(Math.hypot(b.x-m.x,(b.y-m.y)*1.3)<34){explode(m.x,m.y,130,m.dmg);m.dead=true;break}}}
 mines=mines.filter(m=>!m.dead)}
