@@ -12,7 +12,7 @@ for(const r of returning){shadow(r.x,r.y,14,.25);dp(I.Morkovka,r.x,r.y-r.z,50,50
 ctx.drawImage(I.footer,0,H-I.footer.height*(W/I.footer.width),W,I.footer.height*(W/I.footer.width));
 ctx.save();ctx.globalCompositeOperation='lighter';for(const b of bullets){const tl=.028;ctx.strokeStyle='rgba(255,200,80,.45)';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-b.vx*tl,b.y-b.vy*tl);ctx.stroke();ctx.strokeStyle='rgba(255,255,220,1)';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-b.vx*tl*.6,b.y-b.vy*tl*.6);ctx.stroke()}ctx.restore();
 if(trail.length>1){ctx.save();const[px,py]=[P.x,P.y-60*ds(P.y)];ctx.globalCompositeOperation='lighter';for(let i=1;i<trail.length;i++){const a=1-trail[i].t/.14;ctx.strokeStyle=`rgba(255,255,255,${a*.7})`;ctx.lineWidth=14*a;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(trail[i-1].x,trail[i-1].y);ctx.lineTo(trail[i].x,trail[i].y);ctx.stroke()}ctx.restore()}
-for(const p of top){const a=Math.max(0,p.life/p.max);
+for(const p of fx){const a=Math.max(0,p.life/p.max);
 if(p.type==='puff'){ctx.fillStyle=`rgba(255,255,255,${a})`;ctx.strokeStyle=`rgba(120,110,130,${a*.6})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,p.size*(1.4-a*.4),0,7);ctx.fill();ctx.stroke()}
 else if(p.type==='star')dp(I.Rating,p.x,p.y,46,54,p.rot,p.size,p.size,a);
 else if(p.type==='spark'){ctx.strokeStyle=`rgba(255,230,120,${a})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*.03,p.y-p.vy*.03);ctx.stroke()}

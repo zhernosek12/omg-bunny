@@ -4,7 +4,7 @@ for(const b of bunnies){hopToward(b,b.fleeDir<0?-200:W+200,b.y,dt,1);b.flash-=dt
 bunnies=bunnies.filter(b=>!b.dead);P.x=640;P.y=430;P.moving=false;const[sx,sy]=toWorld(shoulderLocal());P.face=M.x>=P.x?1:-1;P.la=lerp(P.la,clamp(Math.atan2(M.y-sy,(M.x-sx)*P.face),-1.35,1.25),dt*10);P.blinkT-=dt;if(P.blinkT<=0){P.blink=.14;P.blinkT=rnd(1.8,4)}P.blink-=dt;P.recoil=lerp(P.recoil,0,dt*10)}
 
 function drawHUD(){dp(I.Timer,34,34,60,68,Math.sin(T*2)*.04,.42);const tm=Math.floor(timePlayed),ts=`${Math.floor(tm/60)}:${String(tm%60).padStart(2,'0')}`;txt(ts,66,38,30,'#fff');
-dp(I.Rating,190,34,46,54,0,.48+(top.some(p=>p.type==='text'&&p.life>p.max-.15)?.06:0));txt(String(score),222,38,30,'#ffe14a');
+dp(I.Rating,190,34,46,54,0,.48+(fx.some(p=>p.type==='text'&&p.life>p.max-.15)?.06:0));txt(String(score),222,38,30,'#ffe14a');
 const left=bedsLeft();const cx=W-130;dp(I.Morkovka,cx-40,36,50,50,Math.sin(T*3)*.1,.55);txt(left+'/'+beds.length,cx-8,38,30,left<=4?'#ff6b6b':'#fff');
 txt(muted?'🔇':'🔊',W-36,36,22,'#fff','center','rgba(0,0,0,0)',1);
 txt('ВОЛНА '+wave,W/2,26,22,'#fff','center');
